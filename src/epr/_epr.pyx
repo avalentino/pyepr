@@ -1920,7 +1920,9 @@ cdef class Band(EprObject):
         uint xstep=1,
         uint ystep=1,
     ):
-        """read_as_array(width=None, height=None, xoffset=0, yoffset=0, xstep=1, ystep=1):
+        """read_as_array(
+            width=None, height=None, xoffset=0, yoffset=0, xstep=1, ystep=1
+        )
 
         Reads the specified source region as an :class:`numpy.ndarray`.
 
@@ -1931,10 +1933,10 @@ cdef class Band(EprObject):
         The dimension of the region and the sub-sampling are attributes
         of the raster into which the data are read.
 
-        :param int src_width:
+        :param int width:
             the width (across track dimension) of the source to be read
             into the raster. If not provided reads as much as possible
-        :param int src_height:
+        :param int height:
             the height (along track dimension) of the source to be read
             into the raster. If not provided reads as much as possible
         :param int xoffset:
@@ -2418,9 +2420,9 @@ cdef class Product(EprObject):
     def get_num_dsds(self):
         """get_num_dsds(self)
 
-        Gets the number of all :class:`DSD`\ s.
+        Gets the number of all :class:`DSD`s.
 
-        Gets the number of all :class:`DSD`\ s (dataset descriptors)
+        Gets the number of all :class:`DSD`s (dataset descriptors)
         contained in the product.
         """
         self.check_closed_product()

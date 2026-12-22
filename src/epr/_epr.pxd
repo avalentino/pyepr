@@ -23,7 +23,7 @@
 from libc.stdio cimport FILE
 
 
-cdef extern from 'epr_api.h' nogil:
+cdef extern from "epr_api.h" nogil:
     char* EPR_PRODUCT_API_VERSION_STR
 
     ctypedef int               epr_boolean

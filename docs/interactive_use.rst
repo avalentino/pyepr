@@ -11,7 +11,7 @@ In this tutorial it is showed an example of how to use PyEPR_ interactively
 to open, browse and display data of an ENVISAT_ ASAR_ product.
 
 For the interactive session it is used the Jupyter_ console started
-with the `--pylab` option to enable the interactive plotting features provided
+with the ``--pylab`` option to enable the interactive plotting features provided
 by the matplotlib_ package.
 
 The ASAR_ product used in this example is a `free sample`_ available at the
@@ -311,7 +311,7 @@ Dealing with image data is simple as well::
 .. figure:: images/ASA_IMP_crop.*
    :width: 100%
 
-   Image data read from the `proc_data`` band
+   Image data read from the ``proc_data`` band
 
 
 .. _iterable: https://docs.python.org/3/glossary.html#term-iterable

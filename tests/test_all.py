@@ -1978,8 +1978,7 @@ class TestMultipleRecordsHighLevelAPI(unittest.TestCase):
                 fd.flush()
                 fd.seek(0)
                 data = fd.read()
-                if data.endswith("\n"):
-                    data = data[:-1]
+                data = data.removesuffix("\n")
                 self.assertEqual(data, str(record))
 
 
@@ -2639,8 +2638,7 @@ class TestFieldHighLevelAPI(unittest.TestCase):
                 fd.flush()
                 fd.seek(0)
                 data = fd.read()
-                if data.endswith("\n"):
-                    data = data[:-1]
+                data = data.removesuffix("\n")
                 self.assertEqual(data, str(field))
 
     def test_eq_field1_field1(self):

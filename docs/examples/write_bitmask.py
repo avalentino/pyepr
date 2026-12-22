@@ -26,9 +26,9 @@ import sys
 import epr
 
 
-def main(*argv):
+def main(*argv: str):
     if not argv:
-        argv = sys.argv
+        argv = tuple(sys.argv)
 
     if len(argv) != 4:
         print(

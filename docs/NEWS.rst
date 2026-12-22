@@ -29,28 +29,28 @@ PyEPR 1.3.0 (03/01/2026)
 * Update the bundled epr-api library source code to v2.3.
 * Improve typing support.
 * Improve support for complex data like, e.g., SAR SLC products.
-  New :func:`epr.Product.get_complex_band_as_array()` function.
-* Mark the `epr` extension module as "freethreading" compatible.
+  New :func:`epr.Product.get_complex_band_as_array` function.
+* Mark the ``epr`` extension module as "free-threading" compatible.
   Please refer to the :ref:`free-threading` section in the :doc:`usermanual`
-  for more details about the freethreading and multi-threading compatibility
+  for more details about the free-threading and multi-threading compatibility
   of the module.
 
 
 PyEPR 1.2.0 (29/03/2025)
 ------------------------
 
-* Drop the deprecated `print_` methods, `print` should be used instead.
-* Switch to cython `language_level=3`.
-* Fix the deprecated use of `property` is cython source files.
-* `epr` is now a package.
+* Drop the deprecated ``print_`` methods, ``print`` should be used instead.
+* Switch to cython ``language_level=3``.
+* Fix the deprecated use of ``property`` is cython source files.
+* ``epr`` is now a package.
 * Switch to "src" project layout.
-* Rename `doc` folder into `docs`.
+* Rename ``doc`` folder into ``docs``.
 * Switch to mathjax_ to build HTML docs.
 * Formatting.
 * Fix broken links.
 * Fix spelling.
 * Enable CI for linting and doc building.
-* Move coverage configuration to `pyproject.toml`.
+* Move coverage configuration to ``pyproject.toml``.
 * Fix tests on iterators.
 * Fix unittests of OSX ARM.
 
@@ -60,24 +60,24 @@ PyEPR 1.2.0 (29/03/2025)
 PyEPR 1.1.5 (15/10/2023)
 ------------------------
 
-* Get rid of the deprecated `pip --install-options`.
-* No longer use the deprecated Cython_ `IF` statement.
+* Get rid of the deprecated ``pip --install-options``.
+* No longer use the deprecated Cython_ ``IF`` statement.
 * Build wheels for Python 3.12.
-* Move project metadata to `pyproject.toml`
+* Move project metadata to ``pyproject.toml``.
 
 
 PyEPR 1.1.4 (07/01/2023)
 ------------------------
 
-* Do not use deprecated keywords in `setup.cfg`.
+* Do not use deprecated keywords in ``setup.cfg``.
 * Silence compiler warnings.
-* Fix `extlinks` configuration.
+* Fix ``extlinks`` configuration.
 * Modernize documentation generation:
   - drop local theme
   - drop local sphinx extension for IPython console highlighting
   - use the RTD sphinx theme
   - update sidebar templates
-* Fix compatibility with `packaging` v22.0.
+* Fix compatibility with ``packaging`` v22.0.
 * Modernize and re-format the Python code.
 * The minimum required Python version is now v3.7.
 
@@ -157,7 +157,7 @@ PyEPR 0.9.5 (23/08/2018)
 * Fix compatibility with numpy_ >= 1.14: :func:`np.fromstring`
   is deprecated
 * Update the pypi sidebar in the documentation
-* Use `.rst` extension for doc source files
+* Use ``.rst`` extension for doc source files
 * Fix setup script to not use system libs if epr-api sources are available
 * Do not access fields of bands after that the product has been closed
   (fix a segmentation fault on windows)
@@ -202,7 +202,7 @@ PyEPR 0.9 (27/02/2015)
 ----------------------
 
 * basic support for update mode: products can now be opened in update mode
-  (`rb+`) and it is possible to call :meth:`epr.Field.set_elem` and
+  (``rb+``) and it is possible to call :meth:`epr.Field.set_elem` and
   :meth:`epr.Field.set_elems` methods to set :class:`epr.Field` elements
   changing the contents of the :class:`epr.Product` on disk.
   This feature is not available in the EPR C API.
@@ -238,16 +238,17 @@ PyEPR 0.9 (27/02/2015)
     :data:`epr.E_TID_TIME` data types
   - improved :func:`epr.get_data_type_size`, :func:`epr.data_type_id_to_str`,
     :func:`epr.get_scaling_method_name` and :func:`epr.get_sample_model_name`
-    functions that are now defined using the cython `cpdef` directive
+    functions that are now defined using the cython ``cpdef`` directive
   - the :meth:`epr.Field.get_elems` method has been re-written to remove
     loops and unnecessary data copy
-  - now generator expressions are used to implement `__iter__` special methods
+  - now generator expressions are used to implement ``__iter__`` special
+    methods
 
 * the *index* parameter of the :meth:`epr.Dataset.read_record` method is
   now optional (defaults to zero)
-* the deprecated `__revision__` variable has been removed
+* the deprecated ``__revision__`` variable has been removed
 * declarations of the EPR C API have been moved to the new :file:`epr.pxd`
-* the `const_char` and `const_void` definitions have been dropped,
+* the ``const_char`` and ``const_void`` definitions have been dropped,
   no longer necessary with Cython_ >= 0.19
 * minimum required version for Cython_ is now 0.19
 * the :file:`setup.py` script has been completely rewritten to be more
@@ -361,7 +362,7 @@ PyEPR 0.7.1 (19/08/2013)
     reported in the front page of the LaTeX (PDF) doc and, starting from this
     release, in the footer of the HTML doc.
   - the Ohloh_ widget has been added in the sidebar of the HTML doc
-  - improved the regexp for detecting the SW version in the :file`setup.py`
+  - improved the regexp for detecting the SW version in the :file:`setup.py`
     script
   - formatting
 
@@ -380,7 +381,7 @@ PyEPR 0.7 (04/08/2013)
   This features also makes it easier to install PyEPR using pip_.
 
   The user can still guild PyEPR against a system version of the ERP-API
-  library simply using the `--epr-api-src` option of the
+  library simply using the ``--epr-api-src`` option of the
   :file:`setup.py` script with "None"" as value.
 
   The ERP C API included in the source tar-ball is version *2.3dev-pyepr062*,
@@ -397,7 +398,7 @@ PyEPR 0.6.1 (26/04/2012)
 ------------------------
 
 * fix compatibility with Cython_ 0.16
-* added a new option to the setup script (`--epr-api-src`) to build
+* added a new option to the setup script (``--epr-api-src``) to build
   PyEPR using the EPR-API C sources
 
 

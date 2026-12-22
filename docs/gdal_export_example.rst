@@ -144,7 +144,7 @@ dataset level when it is created:
 .. index:: dataset, band
 
 Please note that in case of :class:`epr.Dataset`\ s storing complex values,
-like in `MDS1` :class:`epr.Dataset` of ASAR IMS :class:`epr.Product`\ s,
+like in ``MDS1`` :class:`epr.Dataset` of ASAR IMS :class:`epr.Product`\ s,
 pixels of real and imaginary parts are interleaved, so to represent
 :class:`epr.Band`\ s of the two components the pixel offset have to be
 doubled and an additional offset (one pixel) must be added to the
@@ -161,7 +161,7 @@ doubled and an additional offset (one pixel) must be added to the
 .. note::
 
    the PyEPR_ API does not supports complex :class:`Band`\ s.
-   :class:`epr.Dataset`\s containing complex data, like the `MDS1`
+   :class:`epr.Dataset`\s containing complex data, like the ``MDS1``
    :class:`epr.Dataset` of ASAR IMS :class:`epr.Product`\ s, are associated
    to two distinct :class:`epr.Band`\s containing the real (I) and the
    imaginary (Q) component respectively.

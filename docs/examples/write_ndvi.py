@@ -31,9 +31,9 @@ import logging
 import epr
 
 
-def main(*argv):
+def main(*argv: str):
     if not argv:
-        argv = sys.argv
+        argv = tuple(sys.argv)
 
     if len(argv) != 3:
         print(
@@ -51,6 +51,8 @@ Example:
 """
         )
         sys.exit(1)
+
+    log = logging.getLogger(__name__)
 
     # Open the product
     with epr.open(argv[1]) as product:
@@ -77,29 +79,29 @@ Example:
         offset_x = 0
         offset_y = 0
 
-        logging.info("read %r data", band1_name)
+        log.info("read %r data", band1_name)
         band1.read_raster(offset_x, offset_y, raster1)
 
-        logging.info("read %r data", band2_name)
+        log.info("read %r data", band2_name)
         band2.read_raster(offset_x, offset_y, raster2)
 
         # Open the output file
-        logging.info("write ndvi to %r", argv[2])
+        log.info("write ndvi to %r", argv[2])
         with open(argv[2], "wb") as out_stream:
             # Loop over all pixel and calculate the NDVI.
             #
             # @NOTE: looping over data matrices is not the best solution.
-            #        It is done here just for demostrative purposes
+            #        It is done here just for demonstrative purposes
             for j in range(height):
                 for i in range(width):
                     rad1 = raster1.get_pixel(i, j)
                     rad2 = raster2.get_pixel(i, j)
-                    if (rad1 + rad2) != 0.0:
+                    try:
                         ndvi = (rad2 - rad1) / (rad2 + rad1)
-                    else:
+                    except ZeroDivisionError:
                         ndvi = -1.0
                     out_stream.write(struct.pack("f", ndvi))
-            logging.info("ndvi was written success")
+            log.info("ndvi was written success")
 
 
 if __name__ == "__main__":

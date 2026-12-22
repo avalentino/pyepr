@@ -55,7 +55,7 @@ Product
 
       String that specifies the mode in which the file is opened.
 
-      Possible values: `rb` for read-only mode, `rb+` for read-write mode.
+      Possible values: ``rb`` for read-only mode, ``rb+`` for read-write mode.
 
 
    .. attribute:: id_string
@@ -262,16 +262,16 @@ Product
       Return a complex array that is the combination of two bands.
 
       Return a complex array reading the real part from the band named
-      `iname` and the imaginary part from the band named `qname`.
+      ``iname`` and the imaginary part from the band named ``qname``.
 
       :param str iname:
          name of the band containing the real part of the complex array
       :param str qname:
          name of the band containing the imaginary part of the complex array
       :param bool strict:
-         raise a `ValueError` if the and names provided in input (`iname`
-         and `qname`) do not belong to the same dataset, or if
-         `imane` / `qname` does not correspond to the real/imaginary
+         raise a ``ValueError`` if the and names provided in input (``iname``
+         and ``qname``) do not belong to the same dataset, or if
+         ``imane`` / ``qname`` does not correspond to the real/imaginary
          components (respectively) of the dataset
 
       .. versionadded:: 1.3
@@ -876,8 +876,8 @@ Band
       * ``*`` --> no factor provided (implies scaling_method=*)
       * ``const`` --> a floating point constant
       * ``GADS.field[.field2]`` --> value is provided in global
-        annotation :class:`Dataset` with name `GADS` in :class:`Field`
-        `field`.
+        annotation :class:`Dataset` with name ``GADS`` in :class:`Field`
+        ``field``.
         Optionally a second element index for multiple-element fields
         can be given too
 
@@ -905,7 +905,7 @@ Band
 
       * ``*`` --> no offset provided (implies scaling_method=*)
       * ``const`` --> a floating point constant
-      * ``GADS.field[.field2]` --> value is provided in global
+      * ``GADS.field[.field2]`` --> value is provided in global
         annotation :class:`Dataset` with name ``GADS`` in :class:`Field`
         ``field``.
         Optionally a second element index for multiple-element fields
@@ -1228,7 +1228,7 @@ EPRTime
 Functions
 ---------
 
-.. function:: open(filename, mode=`rb`)
+.. function:: open(filename, mode="rb")
 
    Open the ENVISAT product.
 
@@ -1240,8 +1240,8 @@ Functions
         the path to the ENVISAT :class:`Product` file
    :param str mode:
         string that specifies the mode in which the file is opened.
-        Allowed values: `rb` for read-only mode, `rb+` for read-write
-        mode. Default: mode=`rb`.
+        Allowed values: ``rb`` for read-only mode, ``rb+`` for read-write
+        mode. Default: ``rb``.
    :returns:
         the :class:`Product` instance representing the specified
         product. An exception (:exc:`exceptions.ValueError`) is raised

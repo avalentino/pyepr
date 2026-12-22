@@ -58,8 +58,7 @@ Links
 
 * HTML documentation (`stable <https://pyepr.readthedocs.io/en/stable/>`_,
   `latest <https://pyepr.readthedocs.io/en/latest/>`_)
-* `PyEPR <http://github.com/avalentino/pyepr>`_ project page on
-  `github <https://github.com>`_
+* `PyEPR`_ project page on `github`_
 * `source browser <http://github.com/avalentino/pyepr>`_
 * `commit history <https://github.com/avalentino/pyepr/commits>`_
 * `issue tracker <https://github.com/avalentino/pyepr/issues>`_
@@ -85,7 +84,6 @@ correctly installed and configured:
 .. _Python3: Python_
 .. _PyPy3: https://www.pypy.org
 .. _numpy: https://numpy.org
-.. _gcc: https://gcc.gnu.org
 .. _Cython: https://cython.org
 .. _pytest: https://pytest.org
 

@@ -91,8 +91,8 @@ def epr2gdal_band(band, vrt):  # noqa: C901, PLR0914
         "scaling_offset": str(band.scaling_offset),
         "scaling_method": epr.get_scaling_method_name(band.scaling_method),
         "spectr_band_index": str(band.spectr_band_index),
-        "unit": band.unit if band.unit else "",
-        "bm_expr": band.bm_expr if band.bm_expr else "",
+        "unit": band.unit or "",
+        "bm_expr": band.bm_expr or "",
     }
     gdal_band.SetMetadata(metadata)
 
@@ -128,12 +128,12 @@ def epr2gdal(product, vrt, *, overwrite_existing: bool = False):
     gdal_ds.SetMetadata(metadata)
 
     mph = product.get_mph()
-    metadata = str(mph).replace(" = ", "=").split("\n")
-    gdal_ds.SetMetadata(metadata, "MPH")
+    metadata_list = str(mph).replace(" = ", "=").split("\n")
+    gdal_ds.SetMetadata(metadata_list, "MPH")
 
     sph = product.get_sph()
-    metadata = str(sph).replace(" = ", "=").split("\n")
-    gdal_ds.SetMetadata(metadata, "SPH")
+    metadata_list = str(sph).replace(" = ", "=").split("\n")
+    gdal_ds.SetMetadata(metadata_list, "SPH")
 
     for band in product.bands():
         epr2gdal_band(band, gdal_ds)

@@ -34,8 +34,7 @@ def write_raw_image(output_dir, product, band_name):
     raster = band.read_raster(0, 0, raster)
 
     with open(image_file_path, "wb") as out_stream:
-        for line in raster.data:
-            out_stream.write(line.tostring())
+        out_stream.writelines(line.tostring() for line in raster.data)
         # or better: raster.data.tofile(out_stream)
 
     print(f"Raw image data successfully written to {image_file_path!r}.")
@@ -46,7 +45,7 @@ def write_raw_image(output_dir, product, band_name):
     )
 
 
-def main(*argv):
+def main(*argv: str):
     """A program for converting producing ENVI raster information from
     dataset.
 
@@ -67,7 +66,7 @@ def main(*argv):
 
     """
     if not argv:
-        argv = sys.argv
+        argv = tuple(sys.argv)
 
     if len(argv) <= 3:
         print(

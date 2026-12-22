@@ -38,7 +38,7 @@ Parameters" record to the standard output::
 
 Since version 0.9 PyEPR_ also include *update* features that are not
 available in the EPR C API.
-The user can open a product in update mode (`rb+`) and call the
+The user can open a product in update mode (``rb+``) and call the
 :meth:`epr.Field.set_elem` and :meth:`epr.Field.set_elems` methods of
 :class:`epr.Field` class to update its elements and write changes to disk.
 
@@ -172,7 +172,7 @@ In this case it is assumed that the `EPR API`_ C library is properly
 installed in the system (see the Requirements_ section).
 
 It is possible to control which `EPR API`_ C sources to use by means of the
-`--epr-api-src` option of the :file:`setup.py` script::
+``--epr-api-src`` option of the :file:`setup.py` script::
 
     $ python3 setup.py install --epr-api-src=../epr-api/src
 
@@ -262,20 +262,20 @@ Even better, each object holds a reference to other objects it depends
 on so the user never have to worry about identifiers validity or about
 the correct order structures have to be freed.
 
-For example: the C `EPR_DatasetId` structure has a field (`product_id`)
-that points to the *product* descriptor `EPR_productId` to which it
+For example: the C ``EPR_DatasetId`` structure has a field (``product_id``)
+that points to the *product* descriptor ``EPR_productId`` to which it
 belongs to.
 
 .. index:: dataset, record
 
 The reference to the parent product is used, for example, when one wants
-to read a record using the `epr_read_record` function:
+to read a record using the ``epr_read_record`` function:
 
 .. code-block:: c
 
     EPR_SRecord* epr_read_record(EPR_SDatasetId* dataset_id, ...);
 
-The function takes a `EPR_SDatasetId` as a parameter and assumes all
+The function takes a ``EPR_SDatasetId`` as a parameter and assumes all
 fields (including ``dataset->product_id``) are valid.
 It is responsibility of the programmer to keep all structures valid and
 free them at the right moment and in the correct order.
@@ -285,7 +285,7 @@ This is the standard way to go in C but not in Python_.
 In Python_ all is by far simpler, and the user can get a *dateset*
 object instance::
 
-    dataset = product.get_dataset('MAIN_PROCESSING_PARAMS_ADS')
+    dataset = product.get_dataset("MAIN_PROCESSING_PARAMS_ADS")
 
 and then forget about the *product* instance it depends on.
 Even if the *product* variable goes out of :index:`scope` and it is no more
@@ -316,7 +316,7 @@ amount of data contained in ENVISAT_ products.
 
 * :meth:`epr.Field.get_elems` return an 1D array containing elements of
   the field
-* the `Raster.data` property is a 2D array exposes data contained in the
+* the ``~Raster.data~`` property is a 2D array exposes data contained in the
   :class:`epr.Raster` object in form of :class:`numpy.ndarray`
 
   .. note::
@@ -355,13 +355,13 @@ name of the C enumerate but are spelled all in capital letters.
 
 For example:
 
-============== ==============
+================ ================
     C              Python
-============== ==============
-`e_tid_double` `E_TID_DOUBLE`
-`e_smod_1OF1`  `E_SMOD_1OF1`
-`e_smid_log`   `E_SMID_LOG`
-============== ==============
+================ ================
+``e_tid_double`` ``E_TID_DOUBLE``
+``e_smod_1OF1``  ``E_SMOD_1OF1``
+``e_smid_log``   ``E_SMID_LOG``
+================ ================
 
 
 .. index:: logging, error, exception, EPR-API
@@ -422,6 +422,7 @@ Another example::
 
 .. index:: __str__, __repr__, print,
    pair: special; methods
+
 
 Special methods
 ---------------
@@ -520,7 +521,7 @@ This means that, while it is still not possible to create new
 contents of any :class:`Field` in any record with the only exception of
 MPH and SPH :class:`Field`\s.
 
-The user can open a product in update mode (`rb+`)::
+The user can open a product in update mode (``rb+``)::
 
     product = epr.open('ASA_IMS_ ... _4650.N1', 'rb+')
 
@@ -540,7 +541,7 @@ or also update all elements of the :class:`epr.Field` in one shot::
    :meth:`epr.Field.set_elem` and :meth:`epr.Field.set_elems` methods are
    called.
    In particular :class:`epr.Band`\ s contents may depend on several
-   :class:`epr.Field` values, e.g. the contents of `Scaling_Factor_GADS`
+   :class:`epr.Field` values, e.g. the contents of ``Scaling_Factor_GADS``
    :class:`epr.Dataset`.
    For this reason the user may need to close and re-open the
    :class:`epr.Product` in order to have all changes effectively applied.
@@ -560,13 +561,13 @@ or also update all elements of the :class:`epr.Field` in one shot::
 Thread safety and "freethreading" support
 -----------------------------------------
 
-The `epr` extension is based on a C library that **is not thread safe**.
+The ``epr`` extension is based on a C library that **is not thread safe**.
 
-The use of `epr` in multi-thread applications requires a proper locking
+The use of ``epr`` in multi-thread applications requires a proper locking
 mechanism to be implemented on the client side.
 
-The `epr` extension module is marked as `freethreading_compatible` only to
+The ``epr`` extension module is marked as ``freethreading_compatible`` only to
 allow its use with a "Free-Threaded" Python interpreter (e.g. Python 3.14t).
 Nevertheless, is such situations, special care shall taken to avoid that
-the functions and classes provided by the `epr` extension module are use
+the functions and classes provided by the ``epr`` extension module are use
 concurrently by the application.
