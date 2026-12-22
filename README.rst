@@ -66,8 +66,6 @@ Links
 * `CI status page <https://github.com/avalentino/pyepr/actions>`_
 * `PyEPR project page on PyPi <http://pypi.python.org/pypi/pyepr>`_
 * EPR-API `project page <https://github.com/bcdev/epr-api>`_
-* EPR-API `documentation
-  <https://rawgithub.com/bcdev/epr-api/master/docs/epr_c_api/index.html>`_
 
 
 Dependencies
