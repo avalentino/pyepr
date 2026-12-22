@@ -15,67 +15,45 @@ repos:
     -   id: detect-private-key
 
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.6
+    rev: v0.17.8
     hooks:
     -   id: ruff-check
         args: [--fix, --config=pyproject.toml]
     -   id: ruff-format
 
 -   repo: https://github.com/asottile/pyupgrade
-    rev: v3.21.2
+    rev: v3.22.0
     hooks:
     -   id: pyupgrade
         args: [--py311-plus]
 
-# -   repo: https://github.com/pycqa/flake8
-#     rev: 7.3.0
-#     hooks:
-#     -   id: flake8
+-   repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+    -   id: codespell
+        additional_dependencies: [tomli]
 
-# -   repo: https://github.com/pycqa/pydocstyle
-#     rev: 6.3.0
-#     hooks:
-#     -   id: pydocstyle
-#         exclude: tests|examples|data|docs|setup.py
+-   repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+    -   id: mypy
+        additional_dependencies:
+        -   tokenize-rt==6.2.0
+        -   numpy>=2.5.4
+        exclude: |
+            (?x)^(
+                setup.py
+                | docs/conf.py
+            )
 
-# -   repo: https://github.com/pycqa/isort
-#     rev: 9.0.1
-#     hooks:
-#     -   id: isort
-#         name: isort (python)
+-   repo: https://github.com/MarcoGorelli/cython-lint
+    rev: v0.22.1
+    hooks:
+    -   id: cython-lint
+    -   id: double-quote-cython-strings
 
-# -   repo: https://github.com/psf/black-pre-commit-mirror
-#     rev: 26.5.1
-#     hooks:
-#     -   id: black
-#         language_version: python3.11
-#     -   id: black-jupyter
-#         language_version: python3.11
-
-# -   repo: https://github.com/tweag/FawltyDeps
-#     rev: v0.20.0
-#     hooks:
-#     -   id: check-undeclared
-#     -   id: check-unused
-
-# -   repo: https://github.com/pre-commit/mirrors-mypy
-#     rev: v2.3.1
-#     hooks:
-#     -   id: mypy
-#         additional_dependencies:
-#         -   tokenize-rt==3.2.0
-#         -   numpy>=1.21
-#         exclude: |
-#             (?x)^(
-#                 docs/conf.py
-#             )
-
-# -   repo: https://github.com/codespell-project/codespell
-#     rev: v2.4.3
-#     hooks:
-#     -   id: codespell
-#         additional_dependencies: [tomli]
-#         exclude: |
-#             (?x)^(
-#                 docs/spelling_wordlist.txt
-#             )
+-   repo: https://github.com/sphinx-contrib/sphinx-lint
+    rev: v1.1.0
+    hooks:
+    -   id: sphinx-lint
+        args: [--max-line-length=79, --enable=default-role]
