@@ -29,29 +29,7 @@ jobs:
       - name: Install lint dependencies
         shell: bash
         run: |
-          python -m pip install --upgrade pip
           python -m pip install --group lint
-
-      - name: Lint (flake8)
-        run: |
-          python -m flake8 --version
-          python -m flake8 --count --show-source --statistics src/${PACKAGE} tests
-
-      - name: Lint (pydocstyle)
-        run: |
-          python -m pydocstyle --version
-          python -m pydocstyle --count src/${PACKAGE}
-
-      # - name: Lint (isort)
-      #   run: |
-      #     python -m isort --version
-      #     python -m isort --check src/${PACKAGE} tests
-
-      - name: Lint (black)
-        run: |
-          python -m black --version
-          python -m black --check src/${PACKAGE} tests
-          # python -m black --diff src/${PACKAGE} tests
 
       - name: Lint (mypy)
         env:
@@ -64,8 +42,11 @@ jobs:
         run: |
           ruff --version
           ruff check src/${PACKAGE} tests
+          ruff format --check src/${PACKAGE} tests
 
       - name: Lint (codespell)
         run: |
           codespell --version
           codespell --count src/${PACKAGE} tests
+
+      - uses: pre-commit/action@v3.0.1
