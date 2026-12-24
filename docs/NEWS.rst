@@ -2,7 +2,7 @@ Change history
 ==============
 
 
-PyEPR 1.3.2 (UNRELEASED)
+PyEPR 1.3.2 (24/12/2026)
 ------------------------
 
 * Update epr-api sub-module to v2.3.1.

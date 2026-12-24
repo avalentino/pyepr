@@ -77,6 +77,7 @@ ENVISAT Product Reader Python API
 
     ============ ======================================================
     PyEPR latest https://pyepr.readthedocs.io/en/latest (development)
+    PyEPR 1.3.2  https://pyepr.readthedocs.io/en/v1.3.2
     PyEPR 1.3.1  https://pyepr.readthedocs.io/en/v1.3.1
     PyEPR 1.3.0  https://pyepr.readthedocs.io/en/v1.3.0
     PyEPR 1.2.0  https://pyepr.readthedocs.io/en/v1.2.0
