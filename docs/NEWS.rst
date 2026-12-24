@@ -5,7 +5,12 @@ Change history
 PyEPR 1.3.2 (UNRELEASED)
 ------------------------
 
-* TBW
+* Update epr-api sub-module to v2.3.1.
+* Improve typing stubs.
+* Add ``tests/conftest.py``.
+* Remove links to C EPR-API online documentation.
+* Modernize the test suite.
+* Update GHA workflows.
 
 
 PyEPR 1.3.1 (16/09/2026)
