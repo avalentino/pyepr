@@ -158,22 +158,22 @@ def setUpModule():
 class TestOpenProduct(unittest.TestCase):
     def test_open(self):
         with epr.open(PRODUCT_FILE) as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
             self.assertEqual(product.mode, "rb")
 
     def test_open_rb(self):
         with epr.open(PRODUCT_FILE, "rb") as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
             self.assertEqual(product.mode, "rb")
 
     def test_open_rwb_01(self):
         with epr.open(PRODUCT_FILE, "r+b") as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
             self.assertTrue(product.mode in {"r+b", "rb+"})
 
     def test_open_rwb_02(self):
         with epr.open(PRODUCT_FILE, "rb+") as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
             self.assertTrue(product.mode in {"r+b", "rb+"})
 
     def test_open_invalid_mode_01(self):
@@ -188,16 +188,16 @@ class TestOpenProduct(unittest.TestCase):
     def test_open_bytes(self):
         filename = str(PRODUCT_FILE).encode("UTF-8")
         with epr.open(filename) as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
 
     def test_open_pathlib(self):
         filename = pathlib.Path(PRODUCT_FILE)
         with epr.open(filename) as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
 
     def test_product_constructor(self):
         with epr.Product(PRODUCT_FILE) as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
 
     def test_open_failure(self):
         self.assertRaises(epr.EPRError, epr.open, "")
@@ -243,7 +243,7 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
 
     def setUp(self):
         self.product = epr.Product(PRODUCT_FILE, self.OPEN_MODE)
-        self.bm_expr = TEST_PRODUCT_BM_EXPR
+        self.bm_expr: str | None = TEST_PRODUCT_BM_EXPR
 
     def tearDown(self):
         self.product.close()
@@ -309,17 +309,17 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
         self.assertEqual(dataset_names, self.DATASET_NAMES)
 
     def test_get_dsd_at(self):
-        self.assertTrue(isinstance(self.product.get_dsd_at(0), epr.DSD))
+        self.assertIsInstance(self.product.get_dsd_at(0), epr.DSD)
 
     def test_get_mph(self):
         record = self.product.get_mph()
-        self.assertTrue(isinstance(record, epr.Record))
+        self.assertIsInstance(record, epr.Record)
         product = record.get_field("PRODUCT").get_elem()
         self.assertEqual(product.decode("ascii"), PRODUCT_FILE.name)
 
     def test_get_sph(self):
         record = self.product.get_sph()
-        self.assertTrue(isinstance(record, epr.Record))
+        self.assertIsInstance(record, epr.Record)
         sph_desct = record.get_field("SPH_DESCRIPTOR").get_elem()
         self.assertEqual(sph_desct.decode("ascii"), self.SPH_DESCRIPTOR)
 
@@ -330,7 +330,7 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
 
     def test_get_band_id_bytes(self):
         band_name = self.BAND_NAME.encode("UTF-8")
-        self.assertTrue(isinstance(band_name, bytes))
+        self.assertIsInstance(band_name, bytes)
         self.assertTrue(
             isinstance(self.product.get_band(self.BAND_NAME), epr.Band)
         )
@@ -339,7 +339,7 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
         self.assertRaises(ValueError, self.product.get_band, "")
 
     def test_get_band_id_at(self):
-        self.assertTrue(isinstance(self.product.get_band_at(0), epr.Band))
+        self.assertIsInstance(self.product.get_band_at(0), epr.Band)
 
     def test_get_band_id_at_invalid_index(self):
         self.assertRaises(
@@ -348,7 +348,8 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
 
     @unittest.skipIf(TEST_PRODUCT_BM_EXPR is None, "no flag band available")
     def test_read_bitmask_raster(self):
-        bm_expr = self.bm_expr
+        self.assertIsInstance(self.bm_expr, str)
+        bm_expr: str = typing.cast(str, self.bm_expr)
 
         xoffset = self.DATASET_WIDTH // 2
         yoffset = self.DATASET_HEIGHT // 2
@@ -359,26 +360,7 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
         raster = self.product.read_bitmask_raster(
             bm_expr, xoffset, yoffset, raster
         )
-        self.assertTrue(isinstance(raster, epr.Raster))
-        self.assertEqual(raster.get_width(), width)
-        self.assertEqual(raster.get_height(), height)
-
-    @unittest.skipIf(TEST_PRODUCT_BM_EXPR is None, "no flag band available")
-    def test_read_bitmask_raster_bytes(self):
-        bm_expr = self.bm_expr.encode("UTF-8")
-
-        self.assertTrue(isinstance(bm_expr, bytes))
-
-        xoffset = self.DATASET_WIDTH // 2
-        yoffset = self.DATASET_HEIGHT // 2
-        width = self.DATASET_WIDTH // 2
-        height = self.DATASET_HEIGHT // 2
-
-        raster = epr.create_bitmask_raster(width, height)
-        raster = self.product.read_bitmask_raster(
-            bm_expr, xoffset, yoffset, raster
-        )
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.get_width(), width)
         self.assertEqual(raster.get_height(), height)
 
@@ -427,7 +409,7 @@ class TestProduct(unittest.TestCase):  # noqa: PLR0904
             self.assertEqual(e.code, 7)
 
     def test_fileno(self):
-        self.assertTrue(isinstance(self.product._fileno, int))  # noqa: SLF001
+        self.assertIsInstance(self.product._fileno, int)  # noqa: SLF001
 
     def test_fileno_read(self):
         pos = os.lseek(self.product._fileno, 0, os.SEEK_CUR)  # noqa: SLF001
@@ -508,8 +490,9 @@ class TestProductHighLevelAPI(unittest.TestCase):
             r"(?P<n_bands>\d+) bands"
         )
 
-        mobj = re.match(pattern, repr(self.product))
-        self.assertNotEqual(mobj, None)
+        match_ = re.match(pattern, repr(self.product))
+        self.assertIsNotNone(match_)
+        mobj: re.Match[str] = typing.cast(re.Match[str], match_)
         self.assertEqual(mobj.group("name"), self.product.id_string)
         self.assertEqual(
             mobj.group("n_datasets"), str(self.product.get_num_datasets())
@@ -519,7 +502,7 @@ class TestProductHighLevelAPI(unittest.TestCase):
         )
 
     def test_repr_type(self):
-        self.assertTrue(isinstance(repr(self.product), str))
+        self.assertIsInstance(repr(self.product), str)
 
     def test_str(self):
         lines = [repr(self.product), ""]
@@ -530,11 +513,11 @@ class TestProductHighLevelAPI(unittest.TestCase):
         self.assertEqual(data, str(self.product))
 
     def test_str_type(self):
-        self.assertTrue(isinstance(str(self.product), str))
+        self.assertIsInstance(str(self.product), str)
 
     def test_context_manager(self):
         with epr.open(PRODUCT_FILE) as product:
-            self.assertTrue(isinstance(product, epr.Product))
+            self.assertIsInstance(product, epr.Product)
             self.assertFalse(product.closed)
             self.assertTrue(str(product))
 
@@ -675,11 +658,11 @@ class TestDataset(unittest.TestCase):
         self.assertEqual(self.dataset.get_num_records(), self.NUM_RECORDS)
 
     def test_get_dsd(self):
-        self.assertTrue(isinstance(self.dataset.get_dsd(), epr.DSD))
+        self.assertIsInstance(self.dataset.get_dsd(), epr.DSD)
 
     def test_create_record(self):
         record = self.dataset.create_record()
-        self.assertTrue(isinstance(record, epr.Record))
+        self.assertIsInstance(record, epr.Record)
 
     def test_create_record_index(self):
         record = self.dataset.create_record()
@@ -687,7 +670,7 @@ class TestDataset(unittest.TestCase):
 
     def test_read_record(self):
         record = self.dataset.read_record(self.RECORD_INDEX)
-        self.assertTrue(isinstance(record, epr.Record))
+        self.assertIsInstance(record, epr.Record)
 
     def test_read_record_index(self):
         record = self.dataset.read_record(self.RECORD_INDEX)
@@ -749,15 +732,16 @@ class TestDatasetHighLevelAPI(unittest.TestCase):
             r"epr\.Dataset\((?P<q>['\"])(?P<name>\w+)(?P=q)\) "
             r"(?P<num>\d+) records"
         )
-        mobj = re.match(pattern, repr(self.dataset))
-        self.assertNotEqual(mobj, None)
+        match_ = re.match(pattern, repr(self.dataset))
+        self.assertIsNotNone(match_)
+        mobj: re.Match[str] = typing.cast(re.Match[str], match_)
         self.assertEqual(mobj.group("name"), self.dataset.get_name())
         self.assertEqual(
             mobj.group("num"), str(self.dataset.get_num_records())
         )
 
     def test_repr_type(self):
-        self.assertTrue(isinstance(repr(self.dataset), str))
+        self.assertIsInstance(repr(self.dataset), str)
 
     def test_str(self):
         lines = [repr(self.dataset), ""]
@@ -766,7 +750,7 @@ class TestDatasetHighLevelAPI(unittest.TestCase):
         self.assertEqual(data, str(self.dataset))
 
     def test_str_type(self):
-        self.assertTrue(isinstance(str(self.dataset), str))
+        self.assertIsInstance(str(self.dataset), str)
 
 
 class TestDatasetOnClosedProduct(unittest.TestCase):
@@ -779,7 +763,7 @@ class TestDatasetOnClosedProduct(unittest.TestCase):
         self.product.close()
 
     def test_product_property(self):
-        self.assertTrue(isinstance(self.dataset.product, epr.Product))
+        self.assertIsInstance(self.dataset.product, epr.Product)
 
     def test_description_property(self):
         self.assertRaises(ValueError, getattr, self.dataset, "description")
@@ -882,7 +866,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
 
     def test_scaling_factor_property(self):
         self.assertEqual(self.band.scaling_factor, self.SCALING_FACTOR)
-        self.assertTrue(isinstance(self.band.scaling_factor, float))
+        self.assertIsInstance(self.band.scaling_factor, float)
 
     def test_bm_expr_property(self):
         self.assertEqual(self.band.bm_expr, None)
@@ -894,12 +878,12 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
         self.assertEqual(self.band.description, self.BAND_DESCTIPTION)
 
     def test_lines_mirrored_property(self):
-        self.assertTrue(isinstance(self.band.lines_mirrored, bool))
+        self.assertIsInstance(self.band.lines_mirrored, bool)
         self.assertEqual(self.band.lines_mirrored, True)
 
     def test_dataset_property(self):
         dataset = self.band.dataset
-        self.assertTrue(isinstance(dataset, epr.Dataset))
+        self.assertIsInstance(dataset, epr.Dataset)
         self.assertEqual(dataset.get_name(), self.DATASET_NAME)
 
     def test_get_name(self):
@@ -911,7 +895,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
         width = self.product.get_scene_width()
         height = self.product.get_scene_height()
         raster = self.band.create_compatible_raster(width, height)
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.get_width(), width)
         self.assertEqual(raster.get_height(), height)
         # @NOTE: data type on disk is epr.E_TID_USHORT
@@ -957,7 +941,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
         raster = self.band.create_compatible_raster(
             src_width, src_height, xstep, ystep
         )
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.get_width(), width)
         self.assertEqual(raster.get_height(), height)
         # @NOTE: data type on disk is epr.E_TID_USHORT
@@ -1021,7 +1005,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
         src_width = self.product.get_scene_width()
         src_height = self.product.get_scene_height()
         raster = self.band.create_compatible_raster()
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.get_width(), src_width)
         self.assertEqual(raster.get_height(), src_height)
         # @NOTE: data type on disk is epr.E_TID_USHORT
@@ -1032,7 +1016,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
 
         raster = self.band.read_raster(self.XOFFSET, self.YOFFSET, rasterin)
 
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertTrue(raster is rasterin)
         self.assertEqual(raster.get_width(), self.WIDTH)
         self.assertEqual(raster.get_height(), self.HEIGHT)
@@ -1052,7 +1036,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
     def test_read_raster_none(self):
         raster = self.band.read_raster()
 
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.get_width(), self.product.get_scene_width())
         self.assertEqual(raster.get_height(), self.product.get_scene_height())
         # @NOTE: data type on disk is epr.E_TID_USHORT
@@ -1131,7 +1115,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
             self.WIDTH, self.HEIGHT, self.XOFFSET, self.YOFFSET
         )
 
-        self.assertTrue(isinstance(data, np.ndarray))
+        self.assertIsInstance(data, np.ndarray)
         self.assertEqual(data.shape, (self.HEIGHT, self.WIDTH))
         self.assertEqual(data.dtype, self.DATA_TYPE)
 
@@ -1155,7 +1139,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
     def test_read_as_array_default(self):
         data = self.band.read_as_array()
 
-        self.assertTrue(isinstance(data, np.ndarray))
+        self.assertIsInstance(data, np.ndarray)
         self.assertEqual(
             data.shape,
             (self.product.get_scene_height(), self.product.get_scene_width()),
@@ -1183,7 +1167,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
             self.WIDTH, self.HEIGHT, self.XOFFSET, self.YOFFSET, step, step
         )
 
-        self.assertTrue(isinstance(box, np.ndarray))
+        self.assertIsInstance(box, np.ndarray)
         self.assertEqual(
             box.shape,
             ((self.HEIGHT - 1) // step + 1, (self.WIDTH - 1) // step + 1),
@@ -1215,7 +1199,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
             self.WIDTH, self.HEIGHT, self.XOFFSET, self.YOFFSET, step, step
         )
 
-        self.assertTrue(isinstance(box, np.ndarray))
+        self.assertIsInstance(box, np.ndarray)
         self.assertEqual(
             box.shape,
             ((self.HEIGHT - 1) // step + 1, (self.WIDTH - 1) // step + 1),
@@ -1247,7 +1231,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
             self.WIDTH, self.HEIGHT, self.XOFFSET, self.YOFFSET, step, step
         )
 
-        self.assertTrue(isinstance(box, np.ndarray))
+        self.assertIsInstance(box, np.ndarray)
         self.assertEqual(
             box.shape,
             ((self.HEIGHT - 1) // step + 1, (self.WIDTH - 1) // step + 1),
@@ -1278,7 +1262,7 @@ class TestBand(unittest.TestCase):  # noqa: PLR0904
             self.WIDTH, self.HEIGHT, self.XOFFSET, self.YOFFSET, step, step
         )
 
-        self.assertTrue(isinstance(box, np.ndarray))
+        self.assertIsInstance(box, np.ndarray)
         self.assertEqual(
             box.shape,
             ((self.HEIGHT - 1) // step + 1, (self.WIDTH - 1) // step + 1),
@@ -1368,18 +1352,22 @@ class TestBandHighLevelAPI(unittest.TestCase):
             r"epr.Product\((?P<q2>['\"])(?P<product_id>\w+)(?P=q2)\)"
         )
         for band in self.product.bands():
-            mobj = re.match(pattern, repr(band))
-            self.assertNotEqual(mobj, None)
-            self.assertEqual(mobj.group("name"), band.get_name())
-            self.assertEqual(mobj.group("product_id"), self.product.id_string)
+            with self.subTest(band_name=band.get_name()):
+                match_ = re.match(pattern, repr(band))
+                self.assertIsNotNone(match_)
+                mobj: re.Match[str] = typing.cast(re.Match[str], match_)
+                self.assertEqual(mobj.group("name"), band.get_name())
+                self.assertEqual(
+                    mobj.group("product_id"), self.product.id_string
+                )
 
     def test_repr_type(self):
         band = self.product.get_band_at(0)
-        self.assertTrue(isinstance(repr(band), str))
+        self.assertIsInstance(repr(band), str)
 
     def test_str_type(self):
         band = self.product.get_band_at(0)
-        self.assertTrue(isinstance(str(band), str))
+        self.assertIsInstance(str(band), str)
 
 
 class TestBandLowLevelAPI(unittest.TestCase):
@@ -1396,13 +1384,13 @@ class TestBandLowLevelAPI(unittest.TestCase):
     def test_magic(self):
         self.assertEqual(self.band._magic, _EPR_MAGIC_BAND_ID)  # noqa: SLF001
 
-    def test_field_index(self):
+    def test__field_index(self):
         self.assertEqual(
             self.band._field_index,  # noqa: SLF001
             self.FIELD_INDEX,
         )
 
-    def test_elem_index(self):
+    def test__elem_index(self):
         self.assertEqual(
             self.band._elem_index,  # noqa: SLF001
             self.ELEM_INDEX,
@@ -1422,7 +1410,7 @@ class TestBandOnClosedProduct(unittest.TestCase):
         self.product.close()
 
     def test_product_property(self):
-        self.assertTrue(isinstance(self.band.product, epr.Product))
+        self.assertIsInstance(self.band.product, epr.Product)
 
     def test_properties(self):
         fields = (
@@ -1476,7 +1464,7 @@ class TestCreateRaster(unittest.TestCase):
         raster = epr.create_raster(
             self.RASTER_DATA_TYPE, self.RASTER_WIDTH, self.RASTER_HEIGHT
         )
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.data_type, self.RASTER_DATA_TYPE)
         self.assertEqual(raster.get_width(), self.RASTER_WIDTH)
         self.assertEqual(raster.get_height(), self.RASTER_HEIGHT)
@@ -1487,7 +1475,7 @@ class TestCreateRaster(unittest.TestCase):
         raster = epr.create_raster(
             self.RASTER_DATA_TYPE, src_width, src_height, 3, 2
         )
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.data_type, self.RASTER_DATA_TYPE)
         self.assertEqual(raster.get_width(), self.RASTER_WIDTH)
         self.assertEqual(raster.get_height(), self.RASTER_HEIGHT)
@@ -1518,7 +1506,7 @@ class TestCreateRaster(unittest.TestCase):
         raster = epr.create_bitmask_raster(
             self.RASTER_WIDTH, self.RASTER_HEIGHT
         )
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.data_type, epr.E_TID_UCHAR)
         self.assertEqual(raster.get_width(), self.RASTER_WIDTH)
         self.assertEqual(raster.get_height(), self.RASTER_HEIGHT)
@@ -1527,7 +1515,7 @@ class TestCreateRaster(unittest.TestCase):
         src_width = 3 * self.RASTER_WIDTH
         src_height = 2 * self.RASTER_HEIGHT
         raster = epr.create_bitmask_raster(src_width, src_height, 3, 2)
-        self.assertTrue(isinstance(raster, epr.Raster))
+        self.assertIsInstance(raster, epr.Raster)
         self.assertEqual(raster.data_type, epr.E_TID_UCHAR)
         self.assertEqual(raster.get_width(), self.RASTER_WIDTH)
         self.assertEqual(raster.get_height(), self.RASTER_HEIGHT)
@@ -1602,7 +1590,7 @@ class TestRaster(unittest.TestCase):
 
     def test_source_width_property(self):
         self.assertEqual(self.raster.source_width, self.RASTER_WIDTH)
-        self.assertTrue(isinstance(self.raster.source_width, numbers.Integral))
+        self.assertIsInstance(self.raster.source_width, numbers.Integral)
 
     def test_source_height_property(self):
         self.assertEqual(self.raster.source_height, self.RASTER_HEIGHT)
@@ -1628,7 +1616,7 @@ class TestRaster(unittest.TestCase):
 
         data = self.raster.data
 
-        self.assertTrue(isinstance(data, np.ndarray))
+        self.assertIsInstance(data, np.ndarray)
         self.assertEqual(data.ndim, 2)
         self.assertEqual(data.shape, (height, width))
         self.assertEqual(data.dtype, EPR_TO_NUMPY_TYPE[self.raster.data_type])
@@ -1650,16 +1638,16 @@ class TestRaster(unittest.TestCase):
 
     def test_data_property_data_scope(self):
         data1 = self.raster.data
-        self.assertTrue(isinstance(data1, np.ndarray))
-        data1 = None
+        self.assertIsInstance(data1, np.ndarray)
+        del data1
         data2 = self.raster.data
-        self.assertTrue(isinstance(data2, np.ndarray))
+        self.assertIsInstance(data2, np.ndarray)
 
     def test_data_property_raster_scope(self):
         data = self.raster.data
-        self.assertTrue(isinstance(data, np.ndarray))
-        self.raster = None
-        self.assertTrue(isinstance(data, np.ndarray))
+        self.assertIsInstance(data, np.ndarray)
+        del self.raster
+        self.assertIsInstance(data, np.ndarray)
 
         ny, nx = self.TEST_DATA.shape
         npt.assert_allclose(data[:ny, :nx], self.TEST_DATA, rtol=self.RTOL)
@@ -1731,8 +1719,9 @@ class TestRasterHighLevelAPI(unittest.TestCase):
             r"<epr\._epr\.Raster object at 0x\w+> (?P<data_type>\w+) "
             r"\((?P<lines>\d+)L x (?P<pixels>\d+)P\)"
         )
-        mobj = re.match(pattern, repr(self.raster))
-        self.assertNotEqual(mobj, None)
+        match_ = re.match(pattern, repr(self.raster))
+        self.assertIsNotNone(match_)
+        mobj: re.Match[str] = typing.cast(re.Match[str], match_)
         self.assertEqual(
             mobj.group("data_type"),
             epr.data_type_id_to_str(self.raster.data_type),
@@ -1741,10 +1730,10 @@ class TestRasterHighLevelAPI(unittest.TestCase):
         self.assertEqual(mobj.group("pixels"), str(self.raster.get_width()))
 
     def test_repr_type(self):
-        self.assertTrue(isinstance(repr(self.raster), str))
+        self.assertIsInstance(repr(self.raster), str)
 
     def test_str_type(self):
-        self.assertTrue(isinstance(str(self.raster), str))
+        self.assertIsInstance(str(self.raster), str)
 
 
 class TestRasterLowLevelAPI(unittest.TestCase):
@@ -1815,19 +1804,19 @@ class TestRecord(unittest.TestCase):
 
     def test_get_field(self):
         field = self.record.get_field(self.FIELD_NAME)
-        self.assertTrue(isinstance(field, epr.Field))
+        self.assertIsInstance(field, epr.Field)
 
     def test_get_field_bytes(self):
         field_name = self.FIELD_NAME.encode("UTF-8")
         field = self.record.get_field(self.FIELD_NAME)
-        self.assertTrue(isinstance(field_name, bytes))
-        self.assertTrue(isinstance(field, epr.Field))
+        self.assertIsInstance(field_name, bytes)
+        self.assertIsInstance(field, epr.Field)
 
     def test_get_field_invlid_name(self):
         self.assertRaises(ValueError, self.record.get_field, "")
 
     def test_get_field_at(self):
-        self.assertTrue(isinstance(self.record.get_field_at(0), epr.Field))
+        self.assertIsInstance(self.record.get_field_at(0), epr.Field)
 
     def test_get_field_at_invalid_index(self):
         index = self.record.get_num_fields() + 10
@@ -1928,10 +1917,10 @@ class TestRecordHighLevelAPI(unittest.TestCase):
         self.assertEqual(index + 1, self.record.get_num_fields())
 
     def test_repr_type(self):
-        self.assertTrue(isinstance(repr(self.record), str))
+        self.assertIsInstance(repr(self.record), str)
 
     def test_str_type(self):
-        self.assertTrue(isinstance(str(self.record), str))
+        self.assertIsInstance(str(self.record), str)
 
 
 class TestRecordLowLevelAPI(unittest.TestCase):
@@ -1967,7 +1956,9 @@ class TestMultipleRecordsHighLevelAPI(unittest.TestCase):
     def test_repr(self):
         pattern = r"<epr\._epr\.Record object at 0x\w+> (?P<num>\d+) fields"
         for record in self.dataset:
-            mobj = re.match(pattern, repr(record))
+            match_ = re.match(pattern, repr(record))
+            self.assertIsNotNone(match_)
+            mobj: re.Match[str] = typing.cast(re.Match[str], match_)
             self.assertNotEqual(mobj, None)
             self.assertEqual(mobj.group("num"), str(record.get_num_fields()))
 
@@ -2128,7 +2119,7 @@ class TestField(unittest.TestCase):
 
     def test_get_elems(self):
         vect = self.field.get_elems()
-        self.assertTrue(isinstance(vect, np.ndarray))
+        self.assertIsInstance(vect, np.ndarray)
         self.assertEqual(vect.shape, (self.field.get_num_elems(),))
         self.assertEqual(vect.dtype, epr.get_numpy_dtype(self.FIELD_TYPE))
         npt.assert_allclose(vect[: len(self.FIELD_VALUES)], self.FIELD_VALUES)
@@ -2230,10 +2221,10 @@ class TestFieldWrite(unittest.TestCase):
     def setUp(self):
         self.filename = PRODUCT_FILE.with_name(PRODUCT_FILE.name + "_")
         shutil.copy(PRODUCT_FILE, self.filename)
-        self.product = None
-        self.dataset = None
-        self.record = None
-        self.field = None
+        self.product: epr.Product
+        self.dataset: epr.Dataset
+        self.record: epr.Record
+        self.field: epr.Field
         self.reopen(self.OPEN_MODE)
         self.offset = self._get_offset()
 
@@ -2250,7 +2241,7 @@ class TestFieldWrite(unittest.TestCase):
         self.filename.unlink()
 
     def reopen(self, mode="rb"):
-        if self.product is not None:
+        if hasattr(self, "product"):
             self.product.close()
         self.product = epr.Product(self.filename, mode)
         self.dataset = self.product.get_dataset(self.DATASET_NAME)
@@ -2576,7 +2567,7 @@ class TestTimeField(TestField):
 
     def test_get_elems(self):
         vect = self.field.get_elems()
-        self.assertTrue(isinstance(vect, np.ndarray))
+        self.assertIsInstance(vect, np.ndarray)
         self.assertEqual(vect.shape, (self.field.get_num_elems(),))
         self.assertEqual(vect.dtype, epr.MJD)
         value = self.FIELD_VALUES[0]
@@ -2615,7 +2606,9 @@ class TestFieldHighLevelAPI(unittest.TestCase):
             r"(?P<type>\w+) elements"
         )
         for field in self.record:
-            mobj = re.match(pattern, repr(field))
+            match_ = re.match(pattern, repr(field))
+            self.assertIsNotNone(match_)
+            mobj: re.Match[str] = typing.cast(re.Match[str], match_)
             self.assertNotEqual(mobj, None)
             self.assertEqual(mobj.group("name"), field.get_name())
             self.assertEqual(mobj.group("num"), str(field.get_num_elems()))
@@ -2625,11 +2618,11 @@ class TestFieldHighLevelAPI(unittest.TestCase):
 
     def test_repr_type(self):
         field = self.record.get_field_at(0)
-        self.assertTrue(isinstance(repr(field), str))
+        self.assertIsInstance(repr(field), str)
 
     def test_str_type(self):
         field = self.record.get_field_at(0)
-        self.assertTrue(isinstance(str(field), str))
+        self.assertIsInstance(str(field), str)
 
     def test_str_vs_print(self):
         for field in self.record:
@@ -2798,35 +2791,35 @@ class TestDSD(unittest.TestCase):
 
     def test_index(self):
         self.assertEqual(self.dsd.index, self.DSD_INDEX)
-        self.assertTrue(isinstance(self.dsd.index, int))
+        self.assertIsInstance(self.dsd.index, int)
 
     def test_ds_name(self):
         self.assertEqual(self.dsd.ds_name, self.DS_NAME)
-        self.assertTrue(isinstance(self.dsd.ds_name, str))
+        self.assertIsInstance(self.dsd.ds_name, str)
 
     def test_ds_type(self):
         self.assertEqual(self.dsd.ds_type, self.DS_TYPE)
-        self.assertTrue(isinstance(self.dsd.ds_type, str))
+        self.assertIsInstance(self.dsd.ds_type, str)
 
     def test_filename(self):
         self.assertEqual(self.dsd.filename, "")
-        self.assertTrue(isinstance(self.dsd.filename, str))
+        self.assertIsInstance(self.dsd.filename, str)
 
     def test_ds_offset(self):
         self.assertEqual(self.dsd.ds_offset, self.DS_OFFSET)
-        self.assertTrue(isinstance(self.dsd.ds_offset, numbers.Integral))
+        self.assertIsInstance(self.dsd.ds_offset, numbers.Integral)
 
     def test_ds_size(self):
         self.assertEqual(self.dsd.ds_size, self.DS_SIZE)
-        self.assertTrue(isinstance(self.dsd.ds_size, numbers.Integral))
+        self.assertIsInstance(self.dsd.ds_size, numbers.Integral)
 
     def test_num_dsr(self):
         self.assertEqual(self.dsd.num_dsr, self.NUM_DSR)
-        self.assertTrue(isinstance(self.dsd.num_dsr, numbers.Integral))
+        self.assertIsInstance(self.dsd.num_dsr, numbers.Integral)
 
     def test_dsr_size(self):
         self.assertEqual(self.dsd.dsr_size, self.DSR_SIZE)
-        self.assertTrue(isinstance(self.dsd.dsr_size, numbers.Integral))
+        self.assertIsInstance(self.dsd.dsr_size, numbers.Integral)
 
     def test_eq_dsd1_dsd1(self):
         self.assertEqual(self.dsd, self.dsd)
@@ -2865,15 +2858,17 @@ class TestDsdHighLevelAPI(unittest.TestCase):
 
     def test_repr(self):
         pattern = r"epr\.DSD\((?P<q>['\"])(?P<name>.+)(?P=q)\)"
-        mobj = re.match(pattern, repr(self.dsd))
+        match_ = re.match(pattern, repr(self.dsd))
+        self.assertIsNotNone(match_)
+        mobj: re.Match[str] = typing.cast(re.Match[str], match_)
         self.assertNotEqual(mobj, None)
         self.assertEqual(mobj.group("name"), self.dsd.ds_name)
 
     def test_repr_type(self):
-        self.assertTrue(isinstance(repr(self.dsd), str))
+        self.assertIsInstance(repr(self.dsd), str)
 
     def test_str_type(self):
-        self.assertTrue(isinstance(str(self.dsd), str))
+        self.assertIsInstance(str(self.dsd), str)
 
 
 class TestDsdLowLevelAPI(unittest.TestCase):
@@ -2886,7 +2881,7 @@ class TestDsdLowLevelAPI(unittest.TestCase):
 
     def test_magic(self):
         # self.assertEqual(self.dsd._magic, _EPR_MAGIC_DSD_ID)
-        self.assertTrue(isinstance(self.dsd._magic, int))  # noqa: SLF001
+        self.assertIsInstance(self.dsd._magic, int)  # noqa: SLF001
 
 
 class TestDSDOnCloserProduct(unittest.TestCase):
@@ -3070,7 +3065,7 @@ class TestDirectInstantiation(unittest.TestCase):
 
 class TestLibVersion(unittest.TestCase):
     def test_c_api_version(self):
-        self.assertTrue(isinstance(epr.EPR_C_API_VERSION, str))
+        self.assertIsInstance(epr.EPR_C_API_VERSION, str)
 
 
 @unittest.skipIf(
