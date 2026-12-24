@@ -78,12 +78,9 @@ distclean: cleaner
 	$(RM) $(TEST_DATSET)
 
 lint:
-	# $(PYTHON) -m flake8 --count --statistics src/$(TARGET) tests
-	$(PYTHON) -m pydocstyle --count src/$(TARGET)
-	# $(PYTHON) -m isort --check src/$(TARGET) tests
-	$(PYTHON) -m black --check src/$(TARGET) tests
-	$(PYTHON) -m mypy --check-untyped-defs src/$(TARGET)  # --ignore-missing-imports
-	# ruff check src/$(TARGET) tests
+	ruff check src/$(TARGET) tests
+	ruff format --check src/$(TARGET) tests
+	$(PYTHON) -m mypy src/$(TARGET) tests
 	codespell
 
 docs:

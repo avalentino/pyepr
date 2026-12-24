@@ -86,7 +86,12 @@ coverage = [
     "numpy >=2",
     {include-group = "test"},
 ]
-lint = ["flake8", "pydocstyle", "isort", "black", "ruff", "mypy", "codespell"]
+lint = [
+    "ruff",
+    "mypy",
+    "codespell",
+    "pre-commit",
+]
 dev = [
     "python-build",
     "twine",
@@ -117,6 +122,7 @@ epr = ["py.typed", "*.pyi"]
 
 [tool.cibuildwheel]
 build = ["cp311-*", "cp31?t-*"]
+enable = ["cpython-freethreading"]
 test-groups = ["test"]
 test-command = "pytest -v {project}/tests"
 
@@ -146,7 +152,6 @@ enable-unstable-feature = [
     "string_processing",
     "wrap_long_dict_values_in_parens",
 ]
-target-version = ['py311']
 
 
 [tool.isort]
@@ -166,31 +171,46 @@ known_first_party = ["epr"]
 [tool.pydocstyle]
 add-ignore = ["D105"]
 # add-ignore = ["D105", "D107"]
-match='(?!(test_|conf)).*\.py'
+match = "(?!(test_|conf)).*\\.py"
 
 
 [tool.codespell]
-skip = "*.pdf,*.ipynb,./docs/spelling_wordlist.txt,*.N1,extern,./src/epr/*.c,./docs/_build,./htmlcov"
 count = true
 quiet-level = 3
-ignore-words="docs/spelling_wordlist.txt"
+skip = [
+    "./docs/_build",
+    "./docs/spelling_wordlist.txt",
+    "./htmlcov",
+    "./src/epr/*.c",
+    "extern",
+    "*.pdf",
+    "*.ipynb",
+    "*.N1",
+]
+ignore-words = "docs/spelling_wordlist.txt"
 
 
 [tool.mypy]
 exclude = [
+    "^setup\\.py$",
     "^docs/conf\\.py$",
 ]
+check_untyped_defs = true
+
+
+[[tool.mypy.overrides]]
+module = ["pooch.*"]
+follow_untyped_imports = true
 
 
 [tool.ruff]
 line-length = 79
-target-version = "py311"
 extend-exclude = ["docs/conf.py"]
 
 
 [tool.ruff.lint]
 preview = true
-select = [
+extend-select = [
     # ruff --version  # ruff 0.16.3
     # ruff linter
     "E",        #  E/W pycodestyle
@@ -249,7 +269,7 @@ select = [
     "NPY",      #  NPY NumPy-specific rules
     # "PD",     #   PD pandas-vet
     "PERF",     # PERF Perflint
-    # "DOC",    #  DOC pydoclint
+    "DOC",      #  DOC pydoclint
     "PGH",      #  PGH pygrep-hooks
     "PL",       #   PL Pylint
     # "FURB",   # FURB refurb                # --preview

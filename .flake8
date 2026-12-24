@@ -1,8 +1,22 @@
 [flake8]
 min-python-version = 3.11
-# max_line_length = 79
+max_line_length = 79
 # max-complexity = 10
 doctests = true
+# require-plugins =
+#     flake8-black
+#     flake8-blind-except
+#     flake8-builtins
+#     flake8-comprehensions
+#     flake8-deprecated
+#     flake8-mutable
+#     flake8-noqa
+#     flake8-pytest
+#     flake8-spellcheck
+#     flake8_2020
+#     flake8_cognitive_complexity
+#     flake8_docstrings
+#     pep8-naming
 # https://github.com/psf/black/blob/main/docs/guides/using_black_with_other_tools.md
 # - E203: whitespace before ‘,’, ‘;’, or ‘:’
 # - E701: multiple statements on one line (colon)
@@ -24,15 +38,15 @@ doctests = true
 # - I  # flake8-import-order: not compatible with isort
 # - SC  # flake8-spellcheck: too aggressive
 # - CNL  # flake8-class-newline: incompatible with black
-# - JS  # flake8-multiline-containers: not compatibel with ruff preview
+# - JS  # flake8-multiline-containers: not compatible with ruff preview
 # - ANN  # flake8-annotations: too aggressive
 # - C  # flake8-commas: too aggressive
-# - PT  # flake8-pytest-style: test suite compatibel with unittest
+# - PT  # flake8-pytest-style: test suite compatible with unittest
 extend-ignore = E203,E501,E701,W503,SC,CNL
 extend-select = W504,B950
 per-file-ignores =
-    tests/*: D,ANN,C812,PT009,PT027,T003,T201,NIC002
-    */tests/*: D,ANN,C812,PT009,PT027,T003,T201,NIC002
+    tests/*: D,ANN,C812,PT009,PT027,T003,T201,NIC002,NQA102
+    __init__.py: A004
 statistics = True
 count = True
 # extend-exclude = packagename/subpackage/*
