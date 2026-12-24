@@ -84,6 +84,7 @@ jobs:
             libepr-api-dev \
             python3-all-dev \
             python3-build \
+            python3-numpy \
             python3-packaging \
             python3-pip \
             python3-setuptools \
@@ -103,7 +104,9 @@ jobs:
 
       - name: Install test dependencies
         run: |
-          sudo apt-get -y install --no-install-recommends python3-pytest python3-pooch
+          sudo apt-get -y install --no-install-recommends \
+            python3-pytest \
+            python3-pooch
 
       - name: Test with pytest
         run: |
