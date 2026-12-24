@@ -122,7 +122,6 @@ epr = ["py.typed", "*.pyi"]
 
 [tool.cibuildwheel]
 build = ["cp311-*", "cp31?t-*"]
-enable = ["cpython-freethreading"]
 test-groups = ["test"]
 test-command = "pytest -v {project}/tests"
 
