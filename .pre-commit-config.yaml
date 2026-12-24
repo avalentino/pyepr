@@ -34,12 +34,12 @@ repos:
         additional_dependencies: [tomli]
 
 -   repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
     -   id: mypy
         additional_dependencies:
         -   tokenize-rt==6.2.0
-        -   numpy>=2.5.4
+        -   numpy>=2.5.5
         exclude: |
             (?x)^(
                 setup.py
